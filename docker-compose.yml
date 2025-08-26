@@ -1,0 +1,22 @@
+services:
+  # Garage Simulator
+  garage-simulator:
+    image: cfontes0estapar/garage-sim:1.0.0
+    container_name: garage-simulator
+    network_mode: host
+    restart: unless-stopped
+
+  # App
+  parking-system:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: parking-system
+    network_mode: host
+    restart: unless-stopped
+    depends_on:
+      - garage-simulator
+    environment:
+      - RUST_LOG=info
+    volumes:
+      - ./logs:/app/logs
